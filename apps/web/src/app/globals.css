@@ -1,0 +1,500 @@
+@import "tailwindcss";
+
+:root {
+  --background: #090d0a;
+  --foreground: #e4eadc;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+* { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 24px;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), Arial, sans-serif;
+}
+
+::selection {
+  background: #d7f98b;
+  color: #111612;
+}
+
+:focus-visible {
+  outline: 2px solid #d7f98b;
+  outline-offset: 5px;
+}
+
+button:not(:disabled), a { cursor: pointer; }
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: #0b100c; }
+::-webkit-scrollbar-thumb {
+  background: #354635;
+  border-radius: 10px;
+}
+
+.nexora-world {
+  max-width: 1920px;
+  margin: auto;
+  background:
+    radial-gradient(ellipse at 15% 0%, #1b2918 0%, transparent 32%),
+    #0b100c;
+}
+
+.biosphere-header {
+  border-bottom: 1px solid #354335;
+  background: #0b100caa;
+}
+
+.biosphere-intro {
+  position: relative;
+  padding: clamp(32px, 6vw, 96px);
+  overflow: hidden;
+  border-bottom: 1px solid #354335;
+  background-image: repeating-linear-gradient(
+    90deg, transparent 0, transparent 119px,
+    #c0e3a506 119px, #c0e3a506 120px
+  );
+}
+
+.biosphere-kicker {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 10px;
+  letter-spacing: .17em;
+  color: #a3b59a;
+}
+
+.biosphere-dot {
+  width: 7px;
+  height: 7px;
+  background: #d7f98b;
+  border-radius: 50%;
+  box-shadow: 0 0 18px #d7f98880;
+}
+
+.biosphere-intro-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, .7fr);
+  align-items: end;
+  gap: 40px;
+  margin: 42px 0;
+}
+
+.biosphere-intro h2 {
+  font-family: Georgia, serif;
+  font-size: clamp(48px, 8vw, 126px);
+  font-weight: 400;
+  line-height: .95;
+  letter-spacing: -.065em;
+}
+
+.biosphere-intro h2 em {
+  font-weight: 400;
+  color: #d7f98b;
+}
+
+.biosphere-intro-copy {
+  max-width: 360px;
+  padding-bottom: 8px;
+}
+
+.biosphere-intro-copy p {
+  font-family: var(--font-geist-sans), sans-serif;
+  color: #a3b59a;
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+.biosphere-intro-copy a {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 20px 0;
+  margin-top: 20px;
+  border-top: 1px solid #52684d;
+  color: #d7f98b;
+  font-size: 11px;
+  letter-spacing: .12em;
+}
+
+.biosphere-intro-copy a:hover {
+  color: #ffffff;
+}
+
+.biosphere-index {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 24px;
+  border-top: 1px solid #354335;
+  color: #91a88a;
+  font-size: 10px;
+  letter-spacing: .15em;
+}
+
+.biosphere-metrics {
+  border-bottom: 1px solid #354335;
+  background: #101710;
+}
+
+.biosphere-metrics > div {
+  padding: clamp(18px, 3vw, 36px);
+  min-width: 0;
+}
+
+.biosphere-metrics > div > p:last-child {
+  font-family: Georgia, serif;
+  font-size: clamp(24px, 3vw, 42px);
+  overflow-wrap: anywhere;
+}
+
+.biosphere-grid {
+  gap: 18px;
+  padding: 18px;
+  align-items: start;
+}
+
+.biosphere-network,
+.biosphere-inspector {
+  border: 1px solid #354335;
+  border-radius: 18px;
+  background: #101610;
+}
+
+.biosphere-network {
+  background:
+    radial-gradient(ellipse at center, #1a291a, transparent 75%),
+    #0d130e;
+}
+
+.biosphere-map {
+  display: block;
+  min-height: 280px;
+}
+
+.living-organism {
+  transition: filter .25s ease;
+}
+
+.living-organism:hover,
+.living-organism:focus-visible {
+  filter: brightness(1.4);
+}
+
+.living-organism[aria-pressed="true"] {
+  filter: drop-shadow(0 0 7px #c7ee8430);
+}
+
+.mission-region {
+  padding: 0 18px;
+  scroll-margin-top: 24px;
+}
+
+@media (max-width: 900px) {
+  .biosphere-intro-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .biosphere-intro-copy { max-width: 600px; }
+}
+
+@media (max-width: 600px) {
+  .biosphere-intro { padding: 32px 22px; }
+  .biosphere-intro h2 { font-size: clamp(44px, 10vw, 64px); }
+  .biosphere-grid { padding: 10px; gap: 10px; }
+  .mission-region { padding: 0 10px; }
+  .biosphere-inspector { padding: 20px; }
+  .biosphere-kicker { font-size: 9px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+/* NEXORA / LIVING SYSTEMS */
+
+.biosphere-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 32px;
+  padding: 18px clamp(20px, 4vw, 64px);
+  border-bottom: 1px solid #354335;
+  font-size: 11px;
+  letter-spacing: .09em;
+  background: #101710;
+}
+
+.biosphere-nav a {
+  color: #a8ba9e;
+  transition: color .2s;
+}
+
+.biosphere-nav a:hover {
+  color: #d7f98b;
+}
+
+.organism-contours {
+  animation: cellular-respiration 9s ease-in-out infinite;
+}
+
+.living-organism:nth-of-type(2) .organism-contours {
+  animation-duration: 12s;
+  animation-delay: -3s;
+}
+
+.living-organism:nth-of-type(3) .organism-contours {
+  animation-duration: 15s;
+  animation-delay: -5s;
+}
+
+@keyframes cellular-respiration {
+  0%, 100% {
+    transform: scale(.98) rotate(-3deg);
+  }
+  50% {
+    transform: scale(1.035) rotate(3deg);
+  }
+}
+
+.living-organism:focus-visible {
+  outline: 2px dashed #d7f98b;
+  outline-offset: 5px;
+}
+
+.biosphere-network {
+  background:
+    radial-gradient(ellipse at 50% 45%, #243c2040, transparent 70%),
+    radial-gradient(ellipse at 20% 70%, #80c4bd09, transparent 45%),
+    radial-gradient(ellipse at 80% 70%, #dca97d09, transparent 45%),
+    #0d130e;
+}
+
+.biosphere-inspector {
+  box-shadow: inset 0 1px 0 #d7f98b0a;
+}
+
+.biosphere-inspector input,
+.biosphere-inspector select,
+.biosphere-inspector button {
+  min-height: 44px;
+  max-width: 100%;
+}
+
+.settlement-region {
+  margin: 18px;
+  border: 1px solid #354335;
+  border-radius: 18px;
+  background: #101610;
+  overflow-wrap: anywhere;
+}
+
+.settlement-region > section {
+  border: 0;
+}
+
+.nexora-world footer {
+  padding-block: 28px;
+}
+
+@media (max-width: 600px) {
+  .settlement-region { margin: 10px; }
+  .biosphere-nav { gap: 14px; font-size: 10px; }
+  .biosphere-map { min-height: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .organism-contours { animation: none; }
+}
+
+.workspace-network-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 16px 24px;
+  background: #141e12;
+  border-bottom: 1px solid #405039;
+  color: #a8b99e;
+  font-size: 12px;
+}
+
+.workspace-network-nav a {
+  color: #d7f98b;
+  padding: 10px 0;
+}
+
+/* Final network presentation */
+
+.nexora-world,
+.biosphere-header {
+  background: #181c17;
+}
+
+.biosphere-header {
+  padding: 22px clamp(22px, 5vw, 80px);
+  border-color: #3b4438;
+}
+
+.biosphere-header h1 {
+  color: #e9e8df;
+}
+
+.biosphere-intro {
+  padding: clamp(28px, 5vw, 76px);
+  background-image: none;
+}
+
+.biosphere-intro-grid {
+  margin: 0;
+  align-items: center;
+}
+
+.biosphere-intro h2 {
+  font-size: clamp(38px, 6vw, 92px);
+  letter-spacing: -.055em;
+  line-height: 1.05;
+}
+
+.biosphere-intro h2 em {
+  color: #c9f36b;
+}
+
+.biosphere-intro-copy p {
+  color: #aeb7a8;
+  font-size: 14px;
+}
+
+.biosphere-intro-copy a {
+  letter-spacing: 0;
+  font-size: 13px;
+}
+
+.biosphere-nav,
+.biosphere-metrics {
+  background: #20251e;
+}
+
+.biosphere-nav {
+  font-family: var(--font-geist-sans), sans-serif;
+  font-size: 13px;
+  letter-spacing: 0;
+}
+
+.biosphere-metrics > div > p:last-child {
+  color: #e9e8df;
+}
+
+.biosphere-grid {
+  padding: clamp(12px, 2vw, 28px);
+  gap: 20px;
+}
+
+.biosphere-network,
+.biosphere-inspector,
+.settlement-region {
+  border-radius: 6px;
+  border-color: #3b4438;
+}
+
+.biosphere-network {
+  background: #151a14;
+}
+
+.biosphere-inspector {
+  background: #20251e;
+  box-shadow: none;
+}
+
+.biosphere-inspector h2 {
+  font-family: Georgia, serif;
+  font-weight: 400;
+}
+
+.biosphere-inspector input,
+.biosphere-inspector select,
+.biosphere-inspector button {
+  border-radius: 4px;
+}
+
+.workspace-network-nav {
+  background: #e9e8df;
+  color: #55594f;
+  border-color: #b9bcb0;
+  padding: 16px clamp(22px, 5vw, 80px);
+}
+
+.workspace-network-nav a {
+  color: #181a17;
+  font-weight: 500;
+}
+
+.workspace-network-nav a:focus-visible {
+  outline-color: #46573d;
+}
+
+@media (max-width: 600px) {
+  .biosphere-grid {
+    padding: 10px;
+    gap: 12px;
+  }
+}
+
+/* Responsive network containment */
+.nexora-world {
+  width: 100%;
+  min-width: 0;
+}
+
+.biosphere-grid > * {
+  min-width: 0;
+}
+
+@media (max-width: 1023px) {
+  .biosphere-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .biosphere-inspector {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .workspace-network-nav {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+}
+/* Mobile settlement history */
+@media (max-width: 767px) {
+  .settlement-region .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .settlement-region .grid > * {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+}

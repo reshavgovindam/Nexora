@@ -1,0 +1,55 @@
+{
+  "name": "Renewable Energy Demonstration Dataset",
+  "version": "1.0",
+  "synthetic": true,
+  "source": "Nexora controlled demonstration fixture",
+  "description": "Illustrative values for testing agent data processing. Not real-world statistics.",
+  "unit": "percent",
+  "records": [
+    {
+      "region": "Region A",
+      "year": 2020,
+      "renewableShare": 21
+    },
+    {
+      "region": "Region A",
+      "year": 2022,
+      "renewableShare": 27
+    },
+    {
+      "region": "Region A",
+      "year": 2024,
+      "renewableShare": 34
+    },
+    {
+      "region": "Region B",
+      "year": 2020,
+      "renewableShare": 14
+    },
+    {
+      "region": "Region B",
+      "year": 2022,
+      "renewableShare": 19
+    },
+    {
+      "region": "Region B",
+      "year": 2024,
+      "renewableShare": 26
+    },
+    {
+      "region": "Region C",
+      "year": 2020,
+      "renewableShare": 32
+    },
+    {
+      "region": "Region C",
+      "year": 2022,
+      "renewableShare": 39
+    },
+    {
+      "region": "Region C",
+      "year": 2024,
+      "renewableShare": 47
+    }
+  ]
+}

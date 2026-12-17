@@ -1,0 +1,45 @@
+{
+  "name": "agent-runtime",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "vitest run",
+    "dev": "tsx src/index.ts",
+    "typecheck": "tsc --noEmit",
+    "memory": "tsx src/memory/inspect.ts",
+    "ai": "NEXORA_AI=true tsx src/index.ts",
+    "task": "tsx src/tasks/cli.ts",
+    "plan": "tsx src/planning/cli.ts",
+    "service:demo": "tsx src/services/demo.ts",
+    "analyze": "tsx src/analysis/cli.ts",
+    "settlement:preview": "tsx src/settlement/cli.ts",
+    "settlement:simulate": "tsx src/settlement/simulate.ts",
+    "settlement:reserve": "tsx src/settlement/reserve.ts",
+    "settlement:guard": "tsx src/settlement/guard-demo.ts",
+    "settlement:recover": "tsx src/settlement/recover-cli.ts",
+    "settlement:execute": "tsx src/settlement/execute-cli.ts",
+    "settlement:reconcile": "tsx src/settlement/reconcile-cli.ts",
+    "compute:demo": "tsx src/compute/demo.ts",
+    "compute:deliver": "tsx src/compute/deliver-cli.ts",
+    "compute:report": "tsx src/compute/report-cli.ts",
+    "api": "tsx src/api/server.ts"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "csv-parse": "7.0.3",
+    "dotenv": "^18.0.10",
+    "pdfjs-dist": "6.5.438",
+    "viem": "^2.58.13",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.16",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  },
+  "type": "module"
+}

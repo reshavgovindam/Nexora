@@ -1,0 +1,38 @@
+
+# NEXORA — dependencies and generated output
+node_modules/
+.next/
+out/
+dist/
+coverage/
+cache/
+broadcast/
+*.tsbuildinfo
+*.log
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+api-token
+secrets/
+
+# Local backups
+backups/
+*.bak
+*.bak.*
+*.backup
+*.backup.*
+*.tmp
+
+# Runtime state — never publish live mission records
+apps/agent-runtime/data/*
+!apps/agent-runtime/data/datasets/
+apps/agent-runtime/data/datasets/*
+!apps/agent-runtime/data/datasets/renewable-energy-demo.json
+
+# Operating system files
+.DS_Store
+Thumbs.db
