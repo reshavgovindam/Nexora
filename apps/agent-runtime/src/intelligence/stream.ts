@@ -1,5 +1,7 @@
 import { z } from "zod";
 import { resolveModel } from "./models.js";
+import { resolveProvider } from "./providers/config.js";
+import { streamGroq } from "./providers/groq-stream.js";
 import { intelligenceProfiles, type IntelligenceProfile } from "./profiles.js";
 import type { ChatMessage } from "./chat.js";
 
@@ -34,8 +36,32 @@ export async function* streamChat(
   }
 
   const selected = intelligenceProfiles[profile];
-  const model = resolveModel(profile);
   const timeout = AbortSignal.timeout(120000);
+
+  const requestSignal = signal
+    ? AbortSignal.any([signal, timeout])
+    : timeout;
+
+  requestSignal.throwIfAborted();
+
+  if (resolveProvider() === "groq") {
+    yield* streamGroq({
+      messages: [
+        {
+          role: "system",
+          content: selected.system + "\\n\\n" + knowledge
+        },
+        ...messages
+      ],
+      temperature: selected.temperature,
+      maxTokens: 2048,
+      signal: requestSignal
+    });
+
+    return;
+  }
+
+  const model = resolveModel(profile);
 
   const response = await fetch(
     "http://127.0.0.1:11434/api/chat",

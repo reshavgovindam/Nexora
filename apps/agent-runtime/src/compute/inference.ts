@@ -1,4 +1,6 @@
 import { z } from "zod";
+import { resolveProvider } from "../intelligence/providers/config.js";
+import { runCloudInference } from "./cloud-inference.js";
 import { performance } from "node:perf_hooks";
 
 const responseSchema = z.object({
@@ -18,6 +20,10 @@ const responseSchema = z.object({
 export async function runInference(prompt: string) {
   if (!prompt.trim() || prompt.length > 10000) {
     throw new Error("Invalid inference prompt");
+  }
+
+  if (resolveProvider() === "groq") {
+    return runCloudInference(prompt);
   }
 
   const start = performance.now();

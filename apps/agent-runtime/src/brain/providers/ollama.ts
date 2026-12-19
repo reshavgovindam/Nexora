@@ -1,4 +1,6 @@
 import { z } from "zod";
+import { resolveProvider } from "../../intelligence/providers/config.js";
+import { groqChat } from "../../intelligence/providers/groq.js";
 
 const responseSchema = z.object({
   message: z.object({
@@ -10,6 +12,21 @@ export async function generateDecision(
   system: string,
   context: string
 ): Promise<unknown> {
+  if (resolveProvider() === "groq") {
+    const result = await groqChat({
+      messages: [
+        { role: "system", content: system },
+        { role: "user", content: context }
+      ],
+      temperature: 0.2,
+      maxTokens: 1024,
+      format: "json",
+      signal: AbortSignal.timeout(120000)
+    });
+
+    return JSON.parse(result.output);
+  }
+
   const response = await fetch(
     "http://127.0.0.1:11434/api/chat",
     {

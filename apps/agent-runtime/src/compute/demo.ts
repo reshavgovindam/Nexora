@@ -18,7 +18,12 @@ async function main() {
 
     console.log("MODEL:", result.model);
     console.log("WALL TIME:", m.wallTimeMs.toFixed(2), "ms");
-    console.log("LOAD TIME:", m.loadTimeMs.toFixed(2), "ms");
+    console.log(
+      "LOAD TIME:",
+      m.loadTimeMs === null
+        ? "Not reported by provider"
+        : m.loadTimeMs.toFixed(2) + " ms"
+    );
     console.log("PROMPT TOKENS:", m.promptTokens);
     console.log("GENERATED TOKENS:", m.generatedTokens);
     console.log("GENERATION TIME:", m.generationTimeMs.toFixed(2), "ms");

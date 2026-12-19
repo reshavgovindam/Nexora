@@ -1,4 +1,6 @@
 import { resolveModel } from "./models.js";
+import { resolveProvider } from "./providers/config.js";
+import { groqChat } from "./providers/groq.js";
 import { z } from "zod";
 import {
   intelligenceProfiles,
@@ -126,13 +128,29 @@ export async function runChat(
 
   signal?.throwIfAborted();
 
-  const model = resolveModel(profile);
-
   const requestSignal = signal
     ? AbortSignal.any([
         signal, AbortSignal.timeout(timeoutMs)
       ])
     : AbortSignal.timeout(timeoutMs);
+
+  if (resolveProvider() === "groq") {
+    return groqChat({
+      messages: [
+        {
+          role: "system",
+          content: [selected.system, knowledge].join("\n\n")
+        },
+        ...validated
+      ],
+      temperature: selected.temperature,
+      maxTokens: 1024,
+      ...(format ? { format } : {}),
+      signal: requestSignal
+    });
+  }
+
+  const model = resolveModel(profile);
 
   const response = await fetch(
     "http://127.0.0.1:11434/api/chat",

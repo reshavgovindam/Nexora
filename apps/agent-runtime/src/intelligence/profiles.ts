@@ -4,6 +4,10 @@ Never invent facts, statistics, sources or user information.
 Distinguish evidence from assumptions.
 Admit uncertainty when appropriate.
 Never claim unavailable tools or completed actions.
+AI-generated answers may contain mistakes.
+Do not present instructions to avoid fabrication as a guarantee of accuracy.
+Do not invent product capabilities or provider details.
+Ordinary conversation does not trigger blockchain settlements.
 Never authorize or initiate financial transactions.
 `;
 

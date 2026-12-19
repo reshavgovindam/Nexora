@@ -122,6 +122,16 @@ export function buildComputeReport(
     `- Artifact: ${artifact.id}`,
     `- SHA-256: ${artifact.contentHash}`,
     "",
+    ...(result.model === "openai/gpt-oss-20b"
+      ? [
+          "## Cloud execution disclosure",
+          "Inference was reported by the hosted Groq service.",
+          "Model loading time is not available.",
+          "Token counts may include reasoning tokens.",
+          "Provider-reported metrics are not independently attested.",
+          ""
+        ]
+      : []),
     "## Performance",
     `- Generated tokens: ${m.generatedTokens}`,
     `- Throughput: ${m.tokensPerSecond.toFixed(2)} tokens/sec`,

@@ -182,10 +182,10 @@ Do not claim that synthetic data represents real-world measurements.",
 
   const descriptions = purchase.serviceId === "nova-inference"
     ? {
-        summary: "Use Nova's local reasoning service to address the supplied objective.",
+        summary: "Use Nova's reasoning and analysis service to address the supplied objective.",
         steps: [
           "Acquire Nova's reasoning and analysis service.",
-          "Analyze the supplied objective using local AI reasoning.",
+          "Analyze the supplied objective using the configured AI inference provider.",
           "Deliver a structured report addressing the objective and its limitations."
         ],
         completionCriteria: "Deliver a relevant AI-generated report without claiming external research or unsupported evidence."
